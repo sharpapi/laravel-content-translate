@@ -34,7 +34,9 @@ public function translate(
     string $text,
     string $language,
     ?string $voiceTone = null,
-    ?string $context = null
+    ?string $context = null,
+    array $glossary = [],
+    array $doNotTranslate = []
 ): string
 ```
 
@@ -42,6 +44,8 @@ public function translate(
 - `$language` — **required** target language as a full English name (`"Spanish"`, `"German"`, `"Simplified Chinese"`), not an ISO code. The source language is auto-detected.
 - `$voiceTone` — optional free-text tone (`"neutral"`, `"formal"`, `"friendly"`).
 - `$context` — optional free-text instructions, e.g. `"Source language is English. Keep the Markdown/HTML formatting."`
+- `$glossary` — optional, up to 200 terms that must be translated a given way: `['invoice' => 'Rechnung']` or `[['source' => 'invoice', 'target' => 'Rechnung']]`.
+- `$doNotTranslate` — optional, up to 200 terms kept exactly as written (brand and product names): `['Acme', 'SharpAPI']`.
 
 **Returns the status URL (a string), not the result.** Pass it to the inherited `fetchResults(string $statusUrl): SharpAPI\Core\DTO\SharpApiJob`, which blocks while it polls.
 
